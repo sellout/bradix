@@ -1,11 +1,13 @@
 #+title: Bradix
 
-#+ATTR_HTML: :alt built with garnix
-[[https://garnix.io/repo/sellout/bradix][https://img.shields.io/endpoint.svg?url=https%3A%2F%2Fgarnix.io%2Fapi%2Fbadges%2Fsellout%2Fbradix]]
+#+ATTR_HTML: :alt Nix CI
+[[https://nix-ci.com/gh:sellout:bradix][https://nix-ci.com/badge/gh:sellout:bradix]]
 #+ATTR_HTML: :alt Packaging status
 [[https://repology.org/project/emacs:bradix/versions][https://repology.org/badge/tiny-repos/emacs:bradix.svg]]
 #+ATTR_HTML: :alt Latest packaged versions
 [[https://repology.org/project/emacs:bradix/versions][https://repology.org/badge/latest-versions/emacs:bradix.svg]]
+#+ATTR_HTML: :alt Project Manager
+[[https://sellout.github.io/project-manager/][https://img.shields.io/badge/%20-Project%20Manager-%235277C3?logo=nixos&labelColor=%23cccccc]]
 
 #+begin_example
 ━━━
@@ -69,15 +71,15 @@ See [[file:bradix-tests.el][bradix-tests.el]] and [[file:bradix-reader-tests.el]
 
 * development environment
 
-We recommend the following steps to make working in this repository as easy as possible.
+We recommend the following steps to make working in this repository easier.
 
 ** ~direnv allow~
 
-This command ensures that any work you do within this repository happens within a consistent reproducible environment. That environment provides various debugging tools, etc. When you leave this directory, you will leave that environment behind, so it doesn’t impact anything else on your system.
+This command ensures that any work you do within this repository happens within a consistent reproducible environment. That environment provides various debugging tools, etc. When you leave this directory, you leave that environment behind, so it doesn’t impact anything else on your system.
 
-** ~git config --local include.path ../.cache/git/config~
+** ~git config --local include.path ../.local/share/git/config~
 
-This will apply our repository-specific Git configuration to ~git~ commands run against this repository. It’s lightweight (you should definitely look at it before applying this command) – it does things like telling ~git blame~ to ignore formatting-only commits.
+This applies our repository-specific Git configuration to ~git~ commands run against this repository. It’s lightweight (you should definitely look at it before applying this command) – it does things like telling ~git blame~ to ignore formatting-only commits.
 
 * building
 
