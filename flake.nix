@@ -107,7 +107,7 @@
     elisp-reader = {
       inputs.flaky.follows = "flaky";
       ## TODO: Stop using my fork
-      url = "github:sellout/elisp-reader.el/add-build";
+      url = "github:sellout/elisp-reader.el";
     };
   };
 }
