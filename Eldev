@@ -17,3 +17,7 @@
 ;;      '("elisp-reader" . ("er"))))
 
 (eldev-use-plugin 'autoloads)
+
+;; ‘elisp-reader’ is an optional dependency, so we need to add it here,
+;; otherwise not everything is tested.
+(eldev-add-extra-dependencies '(build lint test) 'elisp-reader)
