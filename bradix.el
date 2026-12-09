@@ -37,8 +37,6 @@ as a second value."
       (cl-values (bradix--interpret-braille (elt string radix-point-pos))
                  radix-point-pos))))
 
-;; TODO: Use https://github.com/mishoo/elisp-reader.el to create an (optional)
-;;       reader extension to read these numbers
 (defun bradix-parse (string)
   "Convert a STRING in bradix format to a number.
 Bradix format uses Unicode braille code points as the radix point. It’s
