@@ -2,99 +2,23 @@
   description = "Braille-radix numbers";
 
   nixConfig = {
-    ## https://github.com/NixOS/rfcs/blob/master/rfcs/0045-deprecate-url-syntax.md
-    extra-experimental-features = ["no-url-literals"];
-    extra-substituters = ["https://cache.garnix.io"];
+    allow-import-from-derivation = false;
+    extra-substituters = ["https://sellout.cachix.org"];
     extra-trusted-public-keys = [
-      "cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g="
+      "sellout.cachix.org-1:v37cTpWBEycnYxSPAgSQ57Wiqd3wjljni2aC0Xry1DE="
     ];
+    ## WAIT: This should be `"fatal"`, but NixOS/nixpkgs#544986.
+    lint-absolute-path-literals = "ignore";
+    lint-short-path-literals = "fatal";
+    lint-url-literals = "fatal";
     ## Isolate the build.
-    sandbox = "relaxed";
+    sandbox = true;
     use-registries = false;
   };
 
-  outputs = {
-    elisp-reader,
-    flake-utils,
-    flaky,
-    nixpkgs,
-    self,
-    systems,
-  }: let
-    pname = "bradix";
-    ename = "emacs-${pname}";
-
-    supportedSystems = import systems;
-  in
-    {
-      schemas = {
-        inherit
-          (flaky.schemas)
-          overlays
-          homeConfigurations
-          packages
-          devShells
-          projectConfigurations
-          checks
-          formatter
-          ;
-      };
-
-      overlays = {
-        default = flaky.lib.elisp.overlays.default self.overlays.emacs;
-
-        emacs = final: prev: efinal: eprev: {
-          "${pname}" = self.packages.${final.system}.${ename};
-        };
-      };
-
-      homeConfigurations =
-        builtins.listToAttrs
-        (builtins.map
-          (flaky.lib.homeConfigurations.example self [
-            ({pkgs, ...}: {
-              programs.emacs = {
-                enable = true;
-                extraConfig = "(require '${pname})";
-                extraPackages = epkgs: [epkgs.${pname}];
-              };
-            })
-          ])
-          supportedSystems);
-    }
-    // flake-utils.lib.eachSystem supportedSystems (system: let
-      pkgs = nixpkgs.legacyPackages.${system}.appendOverlays [
-        elisp-reader.overlays.default
-        flaky.overlays.default
-        flaky.overlays.elisp-dependencies
-      ];
-
-      src = pkgs.lib.cleanSource ./.;
-    in {
-      packages = {
-        default = self.packages.${system}.${ename};
-        "${ename}" = pkgs.elisp.package pname src (epkgs: [
-          epkgs.buttercup
-          epkgs.elisp-reader
-        ]);
-      };
-
-      projectConfigurations =
-        flaky.lib.projectConfigurations.emacs-lisp {inherit pkgs self;};
-
-      devShells =
-        self.projectConfigurations.${system}.devShells
-        // {default = flaky.lib.devShells.default system self [] "";};
-
-      checks =
-        self.projectConfigurations.${system}.checks
-        // {
-          elisp-doctor = pkgs.elisp.checks.doctor src;
-          elisp-lint = pkgs.elisp.checks.lint src (epkgs: [epkgs.elisp-reader]);
-        };
-
-      formatter = self.projectConfigurations.${system}.formatter;
-    });
+  ## The flake isn’t a Nix expression, so it’s clearer to keep `outputs` (which
+  ## is) in a separate file.
+  outputs = inputs: import .config/flake/outputs.nix inputs;
 
   inputs = {
     ## Flaky should generally be the source of truth for its inputs.
@@ -107,7 +31,7 @@
     elisp-reader = {
       inputs.flaky.follows = "flaky";
       ## TODO: Stop using my fork
-      url = "github:sellout/elisp-reader.el/add-build";
+      url = "github:sellout/elisp-reader.el";
     };
   };
 }

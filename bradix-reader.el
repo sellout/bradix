@@ -7,11 +7,13 @@
 (require 'bradix)
 (require 'elisp-reader)
 
-(er-def-syntax ?⠼
-               (lambda (in _ch)
-                 (bradix-parse (er-read-while in
-                                              (lambda (ch)
-                                                (not (er-whitespace? ch)))))))
+(elisp-reader-def-syntax
+ ?⠼
+ (lambda (in _ch)
+   (bradix-parse (elisp-reader-read-while
+                  in
+                  (lambda (ch)
+                    (not (elisp-reader-whitespace? ch)))))))
 
 (provide 'bradix-reader)
 ;;; bradix-reader.el ends here

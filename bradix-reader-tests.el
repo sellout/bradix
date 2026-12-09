@@ -7,7 +7,7 @@
 
 (defun bradix--read (string)
   "Return the value read from the STRING."
-  (car (er-read-from-string string)))
+  (car (elisp-reader-read-from-string string)))
 
 (describe "bradix-reader"
   (describe "reading"

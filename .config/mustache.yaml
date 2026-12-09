@@ -3,7 +3,8 @@
     {
       description: "More consistent, less biased numeric notation.",
       name: "bradix",
-      repo: "sellout/bradix",
+      owner: "sellout",
+      repo: "bradix",
       summary: "Braille-radix numbers",
     },
   type: { name: "emacs-lisp" },

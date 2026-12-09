@@ -32,13 +32,11 @@ range 0–255."
 This does not validate the string, it simply looks for the first braille code
 point and determines its value. It also returns the position of the radix point
 as a second value."
-  (when-let ((radix-point-pos (cl-position-if #'bradix--interpret-braille
-                                              string)))
-    (cl-values (bradix--interpret-braille (elt string radix-point-pos))
-               radix-point-pos)))
+  (let ((radix-point-pos (cl-position-if #'bradix--interpret-braille string)))
+    (when radix-point-pos
+      (cl-values (bradix--interpret-braille (elt string radix-point-pos))
+                 radix-point-pos))))
 
-;; TODO: Use https://github.com/mishoo/elisp-reader.el to create an (optional)
-;;       reader extension to read these numbers
 (defun bradix-parse (string)
   "Convert a STRING in bradix format to a number.
 Bradix format uses Unicode braille code points as the radix point. It’s
