@@ -76,11 +76,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797400879,
-        "narHash": "sha256-TTLytB/7BGr37zKYDDchL5DSmUu8OnWzFWLOeQQHH5E=",
+        "lastModified": 1798779624,
+        "narHash": "sha256-PTkdUgUWGyTOIS7f8Rqy6ehCfMnKANHtOqp1ntLmK/U=",
         "owner": "sellout",
         "repo": "elisp-reader.el",
-        "rev": "785d08a1bc9a9f2f38ae192a7f6d3115d9efd5ed",
+        "rev": "4686c4f1a838b3be8bc562a478b20c9e80d25d06",
         "type": "github"
       },
       "original": {
